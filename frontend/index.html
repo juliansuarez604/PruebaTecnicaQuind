@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema de seguimiento de paquetes - Gestiona el estado de tus envíos">
+    <meta name="author" content="Tu Nombre">
+    <title>Sistema de Seguimiento de Paquetes</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ==========================================
+         HEADER
+         ========================================== -->
+    <header class="app-header">
+        <div class="container">
+            <h1>📦 Sistema de Seguimiento de Paquetes</h1>
+            <p class="subtitle">Gestiona el estado de tus envíos de forma sencilla</p>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         CONTENIDO PRINCIPAL
+         ========================================== -->
+    <main class="app-main">
+        <div class="container">
+            <!-- Alert de Error de Conexión -->
+            <div id="alertError" class="alert alert-error" style="display: none;">
+                <strong>⚠️ Error de Conexión:</strong> 
+                <span id="errorMessage"></span>
+                <button onclick="cargarPaquetes()" class="btn-reload">
+                    🔄 Reintentar
+                </button>
+            </div>
+
+            <!-- Formulario de Creación -->
+            <div class="paquete-form-container">
+                <h2>📦 Crear Nuevo Paquete</h2>
+                
+                <form id="paqueteForm" class="paquete-form">
+                    <div class="form-group">
+                        <label for="nombreDestinatario">
+                            Nombre del Destinatario <span class="required">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="nombreDestinatario"
+                            placeholder="Ej: Juan Pérez"
+                            maxlength="200"
+                            required
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="direccion">
+                            Dirección de Entrega <span class="required">*</span>
+                        </label>
+                        <textarea
+                            id="direccion"
+                            placeholder="Ej: Calle 123 #45-67, Bogotá"
+                            rows="3"
+                            maxlength="500"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div id="formError" class="mensaje mensaje-error" style="display: none;">
+                        ⚠️ <span id="formErrorMessage"></span>
+                    </div>
+
+                    <div id="formExito" class="mensaje mensaje-exito" style="display: none;">
+                        Paquete creado exitosamente
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="btnCrear">
+                        Crear Paquete
+                    </button>
+                </form>
+            </div>
+
+            <!-- Loading -->
+            <div id="loadingContainer" class="loading-container" style="display: none;">
+                <div class="spinner"></div>
+                <p>Cargando paquetes...</p>
+            </div>
+
+            <!-- Lista de Paquetes -->
+            <div id="paqueteListContainer" class="paquete-list-container">
+                <h2>📋 Lista de Paquetes (<span id="paqueteCount">0</span>)</h2>
+
+                <!-- Buscador -->
+                <div class="search-container">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            class="search-input" 
+                            placeholder="Buscar por ID, nombre o dirección..."
+                            autocomplete="off"
+                        />
+                        <button id="clearSearch" class="search-clear" style="display: none;" title="Limpiar búsqueda">×</button>
+                    </div>
+                    <div id="searchResults" class="search-results-info" style="display: none;"></div>
+                </div>
+
+                <div id="listaErrorMessage" class="mensaje mensaje-error" style="display: none;">
+                    ⚠️ <span id="listaErrorText"></span>
+                </div>
+
+                <div id="listaVacia" class="lista-vacia">
+                    <p>No hay paquetes registrados</p>
+                    <p class="texto-secundario">Crea tu primer paquete usando el formulario de arriba</p>
+                </div>
+
+                <div id="sinResultados" class="lista-vacia" style="display: none;">
+                    <p>🔍 No se encontraron paquetes</p>
+                    <p class="texto-secundario">Intenta con otro término de búsqueda</p>
+                </div>
+
+                <div id="paquetesGrid" class="paquetes-grid"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+    <footer class="app-footer">
+        <div class="container">
+            <p>Sistema de Seguimiento de Paquetes v1.0</p>
+            <p class="footer-info">
+                Backend: <a href="http://localhost:8000/docs" target="_blank" rel="noopener noreferrer">
+                    API Docs
+                </a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
+

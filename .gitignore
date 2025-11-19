@@ -1,0 +1,69 @@
+# ===================================
+# GITIGNORE PRINCIPAL
+# Sistema de Seguimiento de Paquetes
+# ===================================
+
+# ============ BACKEND (Python) ============
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Base de datos SQLite
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# ============ IDE / Editores ============
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ============ Environment Variables ============
+.env
+.env.local
+.env.*.local
+
+# ============ Sistema Operativo ============
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# MacOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+
+# ============ Logs ============
+*.log
+logs/
